@@ -137,4 +137,8 @@ it("draws every kind of formula inside a line", async () => {
   for (const source of ["\\sum_{i} x_i", "\\begin{align} a &= b \\\\ c &= d \\end{align}", "\\newcommand{\\a}{x} \\a"]) {
     await draw(`\\textstyle ${source}`);
   }
+  const sum = "\\sum_{i=1}^n x_i";
+  expect(size(await draw(`\\textstyle ${sum}`))[3]).toBeLessThan(size(await draw(sum))[3]);
+  const long = Array.from({ length: 200 }, () => "a").join(" + ");
+  expect(size(await draw(`\\textstyle ${long}`))[2]).toBeGreaterThan(200_000);
 });

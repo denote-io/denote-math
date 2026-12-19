@@ -91,6 +91,9 @@ export const renderDiagram: PluginDiagramRendererModule["renderDiagram"] =
     }
   };
 
+/** Denote starts a formula inside a line with this. As TeX, an `align` after it would be an error. */
+const INLINE = /^\\textstyle(?![A-Za-z]) ?/;
+
 /** Every formula gets its own document, so that a macro never leaks into the next one. */
 function typeset(source: string): LiteElement {
   const document = mathjax.document("", {
@@ -99,9 +102,10 @@ function typeset(source: string): LiteElement {
       macros: MACROS,
       formatError: (_: unknown, error: TexError) => { throw error; },
     }),
-    OutputJax: new SVG({ fontCache: "none", displayOverflow: "overflow" }),
+    OutputJax: new SVG({ fontCache: "none", displayOverflow: "overflow", linebreaks: { inline: false } }),
   });
-  const container = document.convert(source, { display: true }) as LiteElement;
+  const inline = INLINE.test(source);
+  const container = document.convert(source.replace(INLINE, ""), { display: !inline }) as LiteElement;
   const svg = adaptor.firstChild(container) as LiteElement;
   if (!svg || adaptor.kind(svg) !== "svg") throw new Error("MathJax returned no formula.");
   clean(svg, { left: MAX_ELEMENTS });
