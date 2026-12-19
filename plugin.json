@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "denote.math",
+  "name": "Math",
+  "version": "0.1.0",
+  "description": "Show TeX math in Markdown notes as formulas, in an isolated renderer without network access.",
+  "publisher": {
+    "name": "Denote",
+    "url": "https://github.com/denote-io/denote-math"
+  },
+  "license": "MIT AND Apache-2.0",
+  "repository": "https://github.com/denote-io/denote-math",
+  "icon": "icon.svg",
+  "category": "diagrams-visualization",
+  "compatibility": {
+    "apiVersion": 1,
+    "minimumDenoteVersion": "1.1.8"
+  },
+  "permissions": [
+    {
+      "capability": "diagram-renderer"
+    }
+  ],
+  "entrypoint": "dist/index.js",
+  "diagramRenderer": {
+    "entrypoint": "dist/renderer.js"
+  },
+  "legal": [
+    "legal/THIRD_PARTY_NOTICES.md",
+    "legal/mathjax-LICENSE.txt",
+    "legal/mhchemparser-LICENSE.txt"
+  ],
+  "documentation": "guide.md"
+}
