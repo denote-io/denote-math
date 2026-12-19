@@ -132,3 +132,9 @@ describe("errors", () => {
     await fail(source);
   });
 });
+
+it("draws every kind of formula inside a line", async () => {
+  for (const source of ["\\sum_{i} x_i", "\\begin{align} a &= b \\\\ c &= d \\end{align}", "\\newcommand{\\a}{x} \\a"]) {
+    await draw(`\\textstyle ${source}`);
+  }
+});

@@ -21,11 +21,18 @@ Write math as on GitHub:
 - `$$` before and after a formula that stands on its own
 - a fenced code block with the language `math`
 
-A dollar sign is an ordinary character when a space follows it, when a space
-stands before the closing sign, or when a digit follows the closing sign. Prices
-such as `$5 and $10` stay text. Write `\$` for a dollar sign in any other place.
+As on GitHub, a formula starts after a space or an opening parenthesis, and no
+space follows its first dollar sign. No letter or digit follows its last one, so
+prices such as `$5 and $10` stay text. The form with backticks has fewer limits:
+only a letter cannot stand right before it. Write `\$` for a dollar sign that
+must not start a formula.
 
-Select a formula to edit its source.
+Select a formula to edit its source. Return finishes a formula in a line,
+Command-Return or Ctrl-Enter one that stands on its own. Escape cancels. A
+formula that you type as text is drawn when it is complete.
+
+GitHub removes the backslash in `\{` and `\_`. Denote keeps it, as TeX does. Use
+`\lbrace` and `\rbrace`, or the form with backticks, for braces that both show.
 
 Formulas use MathJax 4.1.3 with the TeX commands of LaTeX and AMS math. The
 packages `boldsymbol`, `braket`, `cancel`, `cases`, `color`, `mathtools`,

@@ -44,7 +44,8 @@ output:
 
 - The baseline of the formula is at `y = 0` of the `viewBox`.
 - 1,000 units of the `viewBox` are one `em`.
-- The formula uses `currentColor`, and the root has a `color` for the theme.
+- The formula uses `currentColor`, and the root has a `color` for the theme. In a
+  note, Denote replaces that color with the one of the text.
 
 Denote starts the source of a formula inside a line with `\textstyle`.
 
