@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "denote.math",
   "name": "Math",
-  "version": "0.1.0",
-  "description": "Show TeX math in Markdown notes as formulas, in an isolated renderer without network access.",
+  "version": "0.2.0",
+  "description": "Show TeX math in Markdown notes as formulas, in an isolated renderer without network access, and take a note to LaTeX.",
   "publisher": {
     "name": "Denote",
     "url": "https://github.com/denote-io/denote-math"
@@ -19,6 +19,27 @@
   "permissions": [
     {
       "capability": "diagram-renderer"
+    },
+    {
+      "capability": "commands"
+    },
+    {
+      "capability": "note-events"
+    },
+    {
+      "capability": "workspace-read"
+    },
+    {
+      "capability": "clipboard-write"
+    },
+    {
+      "capability": "status"
+    },
+    {
+      "capability": "network",
+      "hosts": [
+        "*.ts.net"
+      ]
     }
   ],
   "entrypoint": "dist/index.js",
@@ -30,5 +51,16 @@
     "legal/mathjax-LICENSE.txt",
     "legal/mhchemparser-LICENSE.txt"
   ],
-  "documentation": "guide.md"
+  "documentation": "guide.md",
+  "settings": {
+    "version": 1,
+    "properties": {
+      "latexEditorUrl": {
+        "type": "string",
+        "title": "LaTeX Editor address",
+        "description": "HTTPS address of your LaTeX Editor on a tailnet, such as https://<device>.<tailnet>.ts.net. Leave empty to keep sending off.",
+        "default": ""
+      }
+    }
+  }
 }

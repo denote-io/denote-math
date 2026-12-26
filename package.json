@@ -1,8 +1,8 @@
 {
   "name": "@denote/plugin-math",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Show TeX math in Markdown notes as formulas, in an isolated renderer without network access.",
+  "description": "Show TeX math in Markdown notes as formulas, in an isolated renderer without network access, and take a note to LaTeX.",
   "license": "MIT AND Apache-2.0",
   "repository": {
     "type": "git",
