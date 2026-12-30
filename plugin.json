@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "denote.math",
   "name": "Math",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Show TeX math in Markdown notes as formulas, in an isolated renderer without network access, and take a note to LaTeX.",
   "publisher": {
     "name": "Denote",
