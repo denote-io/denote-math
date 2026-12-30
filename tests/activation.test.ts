@@ -4,7 +4,7 @@ import { createFakeHost } from "./fakeHost";
 
 describe("activation", () => {
   it("asks only for what the renderer and the LaTeX commands need", () => {
-    expect(plugin.manifest.version).toBe("0.2.0");
+    expect(plugin.manifest.version).toBe("0.2.1");
     expect(plugin.manifest.permissions).toEqual([
       { capability: "diagram-renderer" },
       { capability: "commands" },
